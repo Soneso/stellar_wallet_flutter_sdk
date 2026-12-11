@@ -6,6 +6,11 @@ import 'package:stellar_flutter_sdk/stellar_flutter_sdk.dart' as flutter_sdk;
 import 'package:stellar_wallet_flutter_sdk/src/asset/asset_id.dart';
 import 'package:http/http.dart' as http;
 
+// The type name is passed by each class because web release builds minify
+// the names that runtimeType returns.
+String _exceptionText(String typeName, String message) =>
+    message.isEmpty ? typeName : '$typeName: $message';
+
 class AnchorErrorResponse {
   String error;
   AnchorErrorResponse(this.error);
@@ -16,6 +21,9 @@ class WalletException implements Exception {
   String message;
 
   WalletException(this.message, {this.cause}) : super();
+
+  @override
+  String toString() => _exceptionText('WalletException', message);
 }
 
 class AnchorRequestException implements WalletException {
@@ -26,6 +34,9 @@ class AnchorRequestException implements WalletException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('AnchorRequestException', message);
 }
 
 class HorizonRequestFailedException implements WalletException {
@@ -43,6 +54,9 @@ class HorizonRequestFailedException implements WalletException {
     message = response.body;
     errorCode = response.code;
   }
+
+  @override
+  String toString() => _exceptionText('HorizonRequestFailedException', message);
 }
 
 // validation exceptions
@@ -55,6 +69,9 @@ class ValidationException implements WalletException {
   String message;
 
   ValidationException(this.message, {this.cause}) : super();
+
+  @override
+  String toString() => _exceptionText('ValidationException', message);
 }
 
 class InvalidStartingBalanceException implements ValidationException {
@@ -68,6 +85,10 @@ class InvalidStartingBalanceException implements ValidationException {
     message =
         "Starting balance must be at least 1 XLM for non-sponsored accounts and at least 0 XLM for sponsored accounts";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('InvalidStartingBalanceException', message);
 }
 
 class PathPayOnlyOneAmountException implements ValidationException {
@@ -81,6 +102,9 @@ class PathPayOnlyOneAmountException implements ValidationException {
     message =
     "Must give sendAmount or destAmount value, but not both.";
   }
+
+  @override
+  String toString() => _exceptionText('PathPayOnlyOneAmountException', message);
 }
 
 class ClientDomainWithMemoException implements ValidationException {
@@ -93,6 +117,9 @@ class ClientDomainWithMemoException implements ValidationException {
   ClientDomainWithMemoException() : super() {
     message = "Client domain cannot be used with memo";
   }
+
+  @override
+  String toString() => _exceptionText('ClientDomainWithMemoException', message);
 }
 
 class InvalidAnchorServiceUrl implements ValidationException {
@@ -106,6 +133,9 @@ class InvalidAnchorServiceUrl implements ValidationException {
   InvalidAnchorServiceUrl(this.e) : super() {
     message = "Anchor service URL is invalid";
   }
+
+  @override
+  String toString() => _exceptionText('InvalidAnchorServiceUrl', message);
 }
 
 class InvalidMemoIdException implements ValidationException {
@@ -118,6 +148,9 @@ class InvalidMemoIdException implements ValidationException {
   InvalidMemoIdException() : super() {
     message = "Memo ID must be a positive integer";
   }
+
+  @override
+  String toString() => _exceptionText('InvalidMemoIdException', message);
 }
 
 class InvalidSponsoredAccountException implements ValidationException {
@@ -131,6 +164,10 @@ class InvalidSponsoredAccountException implements ValidationException {
     message =
         "No other operations are allowed with create account operation per sponsoring block";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('InvalidSponsoredAccountException', message);
 }
 
 // Invalid response from server
@@ -143,6 +180,9 @@ class InvalidResponseException implements WalletException {
   String message;
 
   InvalidResponseException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('InvalidResponseException', message);
 }
 
 class MissingTokenException implements InvalidResponseException {
@@ -155,6 +195,9 @@ class MissingTokenException implements InvalidResponseException {
   MissingTokenException() : super() {
     message = "Token was not returned";
   }
+
+  @override
+  String toString() => _exceptionText('MissingTokenException', message);
 }
 
 class MissingTransactionException implements InvalidResponseException {
@@ -167,6 +210,9 @@ class MissingTransactionException implements InvalidResponseException {
   MissingTransactionException() : super() {
     message = "The response did not contain a transaction";
   }
+
+  @override
+  String toString() => _exceptionText('MissingTransactionException', message);
 }
 
 class NetworkMismatchException implements InvalidResponseException {
@@ -179,6 +225,9 @@ class NetworkMismatchException implements InvalidResponseException {
   NetworkMismatchException() : super() {
     message = "Networks don't match";
   }
+
+  @override
+  String toString() => _exceptionText('NetworkMismatchException', message);
 }
 
 class InvalidDataException implements InvalidResponseException {
@@ -189,6 +238,9 @@ class InvalidDataException implements InvalidResponseException {
   String message;
 
   InvalidDataException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('InvalidDataException', message);
 }
 
 class InvalidJsonException implements InvalidResponseException {
@@ -204,6 +256,9 @@ class InvalidJsonException implements InvalidResponseException {
   InvalidJsonException(this.reason, this.json) : super() {
     message = "Invalid json response object: $reason. Json: $json";
   }
+
+  @override
+  String toString() => _exceptionText('InvalidJsonException', message);
 }
 
 // stellar exceptions
@@ -216,6 +271,9 @@ class StellarException implements WalletException {
   String message;
 
   StellarException(this.message, {this.cause}) : super();
+
+  @override
+  String toString() => _exceptionText('StellarException', message);
 }
 
 class AccountNotEnoughBalanceException implements StellarException {
@@ -237,6 +295,10 @@ class AccountNotEnoughBalanceException implements StellarException {
         "cover ${transactionFees.toString()} XLM fees. "
         "Available balance ${accountBalance.toString()} XLM.";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AccountNotEnoughBalanceException', message);
 }
 
 class TransactionSubmitFailedException implements StellarException {
@@ -273,6 +335,10 @@ class TransactionSubmitFailedException implements StellarException {
       }
     }
   }
+
+  @override
+  String toString() =>
+      _exceptionText('TransactionSubmitFailedException', message);
 }
 
 class OperationsLimitExceededException implements StellarException {
@@ -285,6 +351,10 @@ class OperationsLimitExceededException implements StellarException {
   OperationsLimitExceededException() : super() {
     message = "Maximum limit is 200 operations";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('OperationsLimitExceededException', message);
 }
 
 // recovery exceptions
@@ -297,6 +367,9 @@ class RecoveryException implements WalletException {
   String message;
 
   RecoveryException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('RecoveryException', message);
 }
 
 class NoAccountSignersException implements RecoveryException {
@@ -309,6 +382,9 @@ class NoAccountSignersException implements RecoveryException {
   NoAccountSignersException() : super() {
     message = "There are no signers on this recovery server";
   }
+
+  @override
+  String toString() => _exceptionText('NoAccountSignersException', message);
 }
 
 class NotAllSignaturesFetchedException implements RecoveryException {
@@ -321,6 +397,10 @@ class NotAllSignaturesFetchedException implements RecoveryException {
   NotAllSignaturesFetchedException() : super() {
     message = "Didn't get all recovery server signatures";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('NotAllSignaturesFetchedException', message);
 }
 
 class NotRegisteredWithAllException implements RecoveryException {
@@ -333,6 +413,9 @@ class NotRegisteredWithAllException implements RecoveryException {
   NotRegisteredWithAllException() : super() {
     message = "Could not register with all recovery servers";
   }
+
+  @override
+  String toString() => _exceptionText('NotRegisteredWithAllException', message);
 }
 
 class Sep10AuthNotSupported implements RecoveryException {
@@ -343,6 +426,9 @@ class Sep10AuthNotSupported implements RecoveryException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('Sep10AuthNotSupported', message);
 }
 
 class RecoveryServerResponseError implements RecoveryException {
@@ -353,6 +439,9 @@ class RecoveryServerResponseError implements RecoveryException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('RecoveryServerResponseError', message);
 }
 
 // Quotes exceptions
@@ -365,6 +454,9 @@ class QuoteException implements WalletException {
   String message;
 
   QuoteException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('QuoteException', message);
 }
 
 class QuoteEndpointAuthRequired implements QuoteException {
@@ -375,6 +467,9 @@ class QuoteEndpointAuthRequired implements QuoteException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('QuoteEndpointAuthRequired', message);
 }
 
 class QuoteRequestPermissionDenied implements QuoteException {
@@ -385,6 +480,9 @@ class QuoteRequestPermissionDenied implements QuoteException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('QuoteRequestPermissionDenied', message);
 }
 
 // customer exceptions
@@ -397,6 +495,9 @@ class CustomerException implements WalletException {
   String message;
 
   CustomerException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('CustomerException', message);
 }
 
 class CustomerUpdateException implements CustomerException {
@@ -409,6 +510,9 @@ class CustomerUpdateException implements CustomerException {
   CustomerUpdateException() : super() {
     message = "At least one SEP9 field should be updated";
   }
+
+  @override
+  String toString() => _exceptionText('CustomerUpdateException', message);
 }
 
 class UnauthorizedCustomerDeletionException implements CustomerException {
@@ -423,6 +527,10 @@ class UnauthorizedCustomerDeletionException implements CustomerException {
   UnauthorizedCustomerDeletionException(this.account) : super() {
     message = "Unauthorized to delete customer account $account";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('UnauthorizedCustomerDeletionException', message);
 }
 
 class CustomerNotFoundException implements CustomerException {
@@ -437,6 +545,9 @@ class CustomerNotFoundException implements CustomerException {
   CustomerNotFoundException(this.account) : super() {
     message = "Customer not found for account $account";
   }
+
+  @override
+  String toString() => _exceptionText('CustomerNotFoundException', message);
 }
 
 class ErrorOnDeletingCustomerException implements CustomerException {
@@ -451,6 +562,10 @@ class ErrorOnDeletingCustomerException implements CustomerException {
   ErrorOnDeletingCustomerException(this.account) : super() {
     message = "Error on deleting customer for account $account";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('ErrorOnDeletingCustomerException', message);
 }
 
 class KYCServerNotFoundException implements CustomerException {
@@ -463,6 +578,9 @@ class KYCServerNotFoundException implements CustomerException {
   KYCServerNotFoundException() : super() {
     message = "Required KYC server URL not found";
   }
+
+  @override
+  String toString() => _exceptionText('KYCServerNotFoundException', message);
 }
 
 class AnchorQuoteServerNotFoundException implements CustomerException {
@@ -475,6 +593,10 @@ class AnchorQuoteServerNotFoundException implements CustomerException {
   AnchorQuoteServerNotFoundException() : super() {
     message = "Required Anchor Quote Server URL not found";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AnchorQuoteServerNotFoundException', message);
 }
 
 // anchor exceptions
@@ -487,6 +609,9 @@ class AnchorException implements WalletException {
   String message;
 
   AnchorException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('AnchorException', message);
 }
 
 class AnchorAssetException implements AnchorException {
@@ -497,6 +622,9 @@ class AnchorAssetException implements AnchorException {
   String message;
 
   AnchorAssetException(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('AnchorAssetException', message);
 }
 
 class AnchorTransactionNotFoundException implements AnchorException {
@@ -507,6 +635,10 @@ class AnchorTransactionNotFoundException implements AnchorException {
   String message;
 
   AnchorTransactionNotFoundException(this.message, this.cause) : super();
+
+  @override
+  String toString() =>
+      _exceptionText('AnchorTransactionNotFoundException', message);
 }
 
 class BadRequestDataException implements AnchorException {
@@ -517,6 +649,9 @@ class BadRequestDataException implements AnchorException {
   String message;
 
   BadRequestDataException(this.message, {this.cause}) : super();
+
+  @override
+  String toString() => _exceptionText('BadRequestDataException', message);
 }
 
 class AnchorAuthException implements AnchorException {
@@ -527,6 +662,9 @@ class AnchorAuthException implements AnchorException {
   String message;
 
   AnchorAuthException(this.message, this.cause) : super();
+
+  @override
+  String toString() => _exceptionText('AnchorAuthException', message);
 }
 
 class AssetNotAcceptedForDepositException implements AnchorAssetException {
@@ -542,6 +680,10 @@ class AssetNotAcceptedForDepositException implements AnchorAssetException {
     String strId = assetId.sep38;
     message = "Asset $strId is not accepted for deposits";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AssetNotAcceptedForDepositException', message);
 }
 
 class AssetNotAcceptedForWithdrawalException implements AnchorAssetException {
@@ -557,6 +699,10 @@ class AssetNotAcceptedForWithdrawalException implements AnchorAssetException {
     String strId = assetId.sep38;
     message = "Asset $strId is not accepted for withdrawals";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AssetNotAcceptedForWithdrawalException', message);
 }
 
 class AssetNotEnabledForDepositException implements AnchorAssetException {
@@ -572,6 +718,10 @@ class AssetNotEnabledForDepositException implements AnchorAssetException {
     String strId = assetId.sep38;
     message = "Asset $strId is not enabled for deposits";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AssetNotEnabledForDepositException', message);
 }
 
 class AssetNotEnabledForWithdrawalException implements AnchorAssetException {
@@ -587,6 +737,10 @@ class AssetNotEnabledForWithdrawalException implements AnchorAssetException {
     String strId = assetId.sep38;
     message = "Asset $strId is not enabled for withdrawals";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AssetNotEnabledForWithdrawalException', message);
 }
 
 class AssetNotSupportedException implements AnchorAssetException {
@@ -602,6 +756,9 @@ class AssetNotSupportedException implements AnchorAssetException {
     String strId = assetId.sep38;
     message = "Asset $strId is not supported";
   }
+
+  @override
+  String toString() => _exceptionText('AssetNotSupportedException', message);
 }
 // TODO
 /*
@@ -625,6 +782,9 @@ class AnchorAuthNotSupported implements AnchorException {
   AnchorAuthNotSupported() : super() {
     message = "Anchor does not have SEP-10 auth configured in TOML file";
   }
+
+  @override
+  String toString() => _exceptionText('AnchorAuthNotSupported', message);
 }
 
 class AnchorInteractiveFlowNotSupported implements AnchorException {
@@ -638,6 +798,10 @@ class AnchorInteractiveFlowNotSupported implements AnchorException {
     message =
         "Anchor does not have SEP-24 interactive flow configured in TOML file";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AnchorInteractiveFlowNotSupported', message);
 }
 
 class AnchorDepositAndWithdrawalAPINotSupported implements AnchorException {
@@ -651,6 +815,10 @@ class AnchorDepositAndWithdrawalAPINotSupported implements AnchorException {
     message =
         "Anchor does not have SEP-06 Deposit and Withdrawal API configured in TOML file";
   }
+
+  @override
+  String toString() =>
+      _exceptionText('AnchorDepositAndWithdrawalAPINotSupported', message);
 }
 
 class TomlNotFoundException implements AnchorException {
@@ -667,6 +835,9 @@ class TomlNotFoundException implements AnchorException {
       message = "Stellar TOML not found";
     }
   }
+
+  @override
+  String toString() => _exceptionText('TomlNotFoundException', message);
 }
 
 class DomainSignerUnexpectedResponseException implements Exception {
@@ -690,6 +861,9 @@ class Sep7Exception implements WalletException {
   String message;
 
   Sep7Exception(this.message) : super();
+
+  @override
+  String toString() => _exceptionText('Sep7Exception', message);
 }
 
 class UnsupportedSep7OperationType implements Sep7Exception {
@@ -700,6 +874,9 @@ class UnsupportedSep7OperationType implements Sep7Exception {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('UnsupportedSep7OperationType', message);
 }
 
 class Sep7MsgTooLong implements ValidationException {
@@ -710,6 +887,9 @@ class Sep7MsgTooLong implements ValidationException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('Sep7MsgTooLong', message);
 }
 
 class Sep7InvalidUri implements ValidationException {
@@ -720,6 +900,9 @@ class Sep7InvalidUri implements ValidationException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('Sep7InvalidUri', message);
 }
 
 class Sep7UriTypeNotSupported implements ValidationException {
@@ -730,4 +913,7 @@ class Sep7UriTypeNotSupported implements ValidationException {
 
   @override
   String message;
+
+  @override
+  String toString() => _exceptionText('Sep7UriTypeNotSupported', message);
 }

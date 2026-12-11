@@ -685,7 +685,10 @@ void main() {
     // check if E received MOON
     var info = await stellar.account().getInfo(accountEId);
     var balances = info.balances.where(
-        (balance) => StellarAssetId.fromAsset(balance.asset) == moonAsset);
+      (balance) =>
+          balance.asset != null &&
+          StellarAssetId.fromAsset(balance.asset!) == moonAsset,
+    );
     assert(balances.isNotEmpty);
     var moonBalanceOfE = double.parse(balances.first.balance);
     assert(moonBalanceOfE == 40.0);
@@ -743,7 +746,10 @@ void main() {
     // check if E received MOON
     info = await stellar.account().getInfo(accountEId);
     balances = info.balances.where(
-        (balance) => StellarAssetId.fromAsset(balance.asset) == moonAsset);
+      (balance) =>
+          balance.asset != null &&
+          StellarAssetId.fromAsset(balance.asset!) == moonAsset,
+    );
     assert(balances.isNotEmpty);
     moonBalanceOfE = double.parse(balances.first.balance);
     assert(moonBalanceOfE == 48.0);

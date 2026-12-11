@@ -504,6 +504,134 @@ void main() {
     });
   });
 
+  group('toString Tests', () {
+    test('every wallet exception reads as its type name and message', () {
+      final issued = IssuedAssetId(
+        code: "USDC",
+        issuer: "GCZJM35NKGVK47BB4SPBDV25477PZYIYPVVG453LPYFNXLS3FGHDXOCM",
+      );
+      final cases = <(WalletException, String)>[
+        (WalletException("m"), 'WalletException'),
+        (AnchorRequestException("m"), 'AnchorRequestException'),
+        (
+          HorizonRequestFailedException(
+            flutter_sdk.ErrorResponse(http.Response("the error body", 404)),
+          ),
+          'HorizonRequestFailedException',
+        ),
+        (ValidationException("m"), 'ValidationException'),
+        (InvalidStartingBalanceException(), 'InvalidStartingBalanceException'),
+        (PathPayOnlyOneAmountException(), 'PathPayOnlyOneAmountException'),
+        (ClientDomainWithMemoException(), 'ClientDomainWithMemoException'),
+        (
+          InvalidAnchorServiceUrl(FormatException("bad url")),
+          'InvalidAnchorServiceUrl',
+        ),
+        (InvalidMemoIdException(), 'InvalidMemoIdException'),
+        (
+          InvalidSponsoredAccountException(),
+          'InvalidSponsoredAccountException',
+        ),
+        (InvalidResponseException("m"), 'InvalidResponseException'),
+        (MissingTokenException(), 'MissingTokenException'),
+        (MissingTransactionException(), 'MissingTransactionException'),
+        (NetworkMismatchException(), 'NetworkMismatchException'),
+        (InvalidDataException("m"), 'InvalidDataException'),
+        (InvalidJsonException("r", null), 'InvalidJsonException'),
+        (StellarException("m"), 'StellarException'),
+        (
+          AccountNotEnoughBalanceException("G", BigInt.zero, BigInt.one),
+          'AccountNotEnoughBalanceException',
+        ),
+        (
+          TransactionSubmitFailedException(_responseWithNullExtras()),
+          'TransactionSubmitFailedException',
+        ),
+        (
+          OperationsLimitExceededException(),
+          'OperationsLimitExceededException',
+        ),
+        (RecoveryException("m"), 'RecoveryException'),
+        (NoAccountSignersException(), 'NoAccountSignersException'),
+        (
+          NotAllSignaturesFetchedException(),
+          'NotAllSignaturesFetchedException',
+        ),
+        (NotRegisteredWithAllException(), 'NotRegisteredWithAllException'),
+        (Sep10AuthNotSupported("m"), 'Sep10AuthNotSupported'),
+        (RecoveryServerResponseError("m"), 'RecoveryServerResponseError'),
+        (QuoteException("m"), 'QuoteException'),
+        (QuoteEndpointAuthRequired("m"), 'QuoteEndpointAuthRequired'),
+        (QuoteRequestPermissionDenied("m"), 'QuoteRequestPermissionDenied'),
+        (CustomerException("m"), 'CustomerException'),
+        (CustomerUpdateException(), 'CustomerUpdateException'),
+        (
+          UnauthorizedCustomerDeletionException("a"),
+          'UnauthorizedCustomerDeletionException',
+        ),
+        (CustomerNotFoundException("a"), 'CustomerNotFoundException'),
+        (
+          ErrorOnDeletingCustomerException("a"),
+          'ErrorOnDeletingCustomerException',
+        ),
+        (KYCServerNotFoundException(), 'KYCServerNotFoundException'),
+        (
+          AnchorQuoteServerNotFoundException(),
+          'AnchorQuoteServerNotFoundException',
+        ),
+        (AnchorException("m"), 'AnchorException'),
+        (AnchorAssetException("m"), 'AnchorAssetException'),
+        (
+          AnchorTransactionNotFoundException("m", null),
+          'AnchorTransactionNotFoundException',
+        ),
+        (BadRequestDataException("m"), 'BadRequestDataException'),
+        (AnchorAuthException("m", null), 'AnchorAuthException'),
+        (
+          AssetNotAcceptedForDepositException(issued),
+          'AssetNotAcceptedForDepositException',
+        ),
+        (
+          AssetNotAcceptedForWithdrawalException(issued),
+          'AssetNotAcceptedForWithdrawalException',
+        ),
+        (
+          AssetNotEnabledForDepositException(issued),
+          'AssetNotEnabledForDepositException',
+        ),
+        (
+          AssetNotEnabledForWithdrawalException(issued),
+          'AssetNotEnabledForWithdrawalException',
+        ),
+        (AssetNotSupportedException(issued), 'AssetNotSupportedException'),
+        (AnchorAuthNotSupported(), 'AnchorAuthNotSupported'),
+        (
+          AnchorInteractiveFlowNotSupported(),
+          'AnchorInteractiveFlowNotSupported',
+        ),
+        (
+          AnchorDepositAndWithdrawalAPINotSupported(),
+          'AnchorDepositAndWithdrawalAPINotSupported',
+        ),
+        (TomlNotFoundException(null), 'TomlNotFoundException'),
+        (Sep7Exception("m"), 'Sep7Exception'),
+        (UnsupportedSep7OperationType("m"), 'UnsupportedSep7OperationType'),
+        (Sep7MsgTooLong("m"), 'Sep7MsgTooLong'),
+        (Sep7InvalidUri("m"), 'Sep7InvalidUri'),
+        (Sep7UriTypeNotSupported("m"), 'Sep7UriTypeNotSupported'),
+      ];
+      expect(cases.length, 55);
+      for (final (e, name) in cases) {
+        expect(e.message, isNotEmpty, reason: name);
+        expect(e.toString(), "$name: ${e.message}", reason: name);
+      }
+    });
+
+    test('an exception with an empty message reads as its type name', () {
+      expect(ValidationException("").toString(), "ValidationException");
+    });
+  });
+
   group('Type Hierarchy Tests', () {
     test('MissingTokenException is an InvalidResponseException and WalletException',
         () {

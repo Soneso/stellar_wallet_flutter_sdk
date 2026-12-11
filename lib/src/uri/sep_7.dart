@@ -399,6 +399,9 @@ class Sep7Tx extends Sep7 {
   /// Creates a Sep7Tx instance with given [transaction].
   /// Sets the 'xdr' param as a Stellar TransactionEnvelope in XDR format that
   /// is base64 encoded and then URL-encoded.
+  /// Throws [RangeError] when a value of [transaction] is over its XDR
+  /// maximum, such as a data value over 64 bytes. [RangeError] is not caught
+  /// by `on Exception catch`.
   static Sep7Tx forTransaction(flutter_sdk.AbstractTransaction transaction,
       {http.Client? httpClient, Map<String, String>? httpRequestHeaders}) {
     var sep7tx =

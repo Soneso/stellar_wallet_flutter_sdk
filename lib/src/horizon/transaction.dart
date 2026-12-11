@@ -215,7 +215,7 @@ class TxBuilder extends CommonTxBuilder<TxBuilder> {
   /// The [destAmount] to be received by the destination. Must specify either [sendAmount] or
   /// [destAmount], but not both. [destMin] - the minimum amount of the destination asset to be receive. This is a
   /// protective measure, it allows you to specify a lower bound for an acceptable conversion. Only used
-  /// if using [sendAmount] (optional, default is ".0000001"). [sendMax] - the maximum amount of the destination
+  /// if using [sendAmount] (optional, default is "0.0000001"). [sendMax] - the maximum amount of the destination
   /// asset to be sent. This is a protective measure, it allows you to specify an upper bound for an acceptable
   /// conversion. Only used if using [destAmount] (optional, default is int64 max).
   /// And optional the payment [path], that can be selected from the result
@@ -281,7 +281,7 @@ class TxBuilder extends CommonTxBuilder<TxBuilder> {
   /// The [destinationAddress] to which the payment is sent, the asset identified by [destinationAssetId] the
   /// destination will receive. [destinationMinAmount] - the minimum amount of the destination asset to be receive.
   /// This is a protective measure, it allows you to specify a lower bound for an acceptable conversion
-  /// (optional, default is ".0000001"). And optional the payment [path], that can be selected from the result
+  /// (optional, default is "0.0000001"). And optional the payment [path], that can be selected from the result
   /// of using [Stellar.findStrictSendPathForDestinationAddress] or [Stellar.findStrictSendPathForDestinationAssets].
   TxBuilder strictSend(
       {required StellarAssetId sendAssetId,

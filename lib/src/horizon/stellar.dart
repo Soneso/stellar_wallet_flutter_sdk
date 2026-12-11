@@ -157,10 +157,11 @@ class Stellar {
   /// Throws [FormatException] when [xdr] is not base64.
   /// For a malformed envelope, `stellar_flutter_sdk` throws [RangeError] for
   /// a negative array count or length, a count or length exceeding the
-  /// remaining input, or a read past the input. A zero price denominator
-  /// throws [ArgumentError]; other invalid content, such as an unknown
-  /// union discriminant, throws an [Exception]. [RangeError] and
-  /// [ArgumentError] are not caught by `on Exception catch`.
+  /// remaining input, a read past the input, or a value over its XDR
+  /// maximum, such as more than 100 operations or a data value over 64
+  /// bytes. A zero price denominator throws [ArgumentError]; other invalid
+  /// content, such as an unknown union discriminant, throws an [Exception].
+  /// [RangeError] and [ArgumentError] are not caught by `on Exception catch`.
   /// An envelope that nests a recursive XDR type, such as a claim predicate
   /// or a contract value, deeper than 500 levels throws an [Exception] whose
   /// message names the limit. Envelopes that the network accepts stay within
