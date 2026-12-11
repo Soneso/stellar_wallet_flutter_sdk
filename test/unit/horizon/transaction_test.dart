@@ -312,6 +312,11 @@ void main() {
             'message',
             'The transaction cannot be encoded: '
                 'Exception: Not a decimal amount: a secret seed (S...)',
+          ).having(
+            (e) => e.toString(),
+            'toString()',
+            'ValidationException: The transaction cannot be encoded: '
+                'Exception: Not a decimal amount: a secret seed (S...)',
           ),
         ),
       );

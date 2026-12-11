@@ -119,9 +119,6 @@ void main() {
   // Builds a /paths page JSON with a single path record.
   String pathsPageJson(Map<String, dynamic> record) {
     final map = {
-      '_links': {
-        'self': {'href': 'https://horizon-testnet.stellar.org/paths'}
-      },
       '_embedded': {
         'records': [record]
       }
@@ -654,6 +651,40 @@ void main() {
           ["GET /accounts/$destinationAccountId", "POST /transactions"]);
     });
 
+    // Horizon answers an envelope it cannot decode with a problem whose
+    // extras echo the envelope and carry no result XDR.
+    test('throws TransactionSubmitFailedException for a rejection without a '
+        'result XDR', () async {
+      var mock = MockClient((request) async {
+        if (request.method == "GET") {
+          return http.Response(accountJson(destinationAccountId, "7"), 200);
+        }
+        var body = json.encode({
+          'type': 'https://stellar.org/horizon-errors/transaction_malformed',
+          'title': 'Transaction Malformed',
+          'status': 400,
+          'detail':
+              'Horizon could not decode the transaction envelope in '
+              'this request.',
+          'extras': {'envelope_xdr': request.bodyFields['tx'], 'error': {}},
+        });
+        return http.Response(body, 400);
+      });
+
+      var tx = signedTx();
+      try {
+        await walletWith(mock).stellar().submitTransaction(tx);
+        fail("expected TransactionSubmitFailedException");
+      } on TransactionSubmitFailedException catch (e) {
+        expect(e.message, "Submit transaction failed with code <unknown>.");
+        expect(e.transactionResultCode, isNull);
+        expect(e.operationsResultCodes, isNull);
+        expect(e.response.success, isFalse);
+        expect(e.response.extras!.envelopeXdr, tx.toEnvelopeXdrBase64());
+        expect(e.response.extras!.resultXdr, isNull);
+      }
+    });
+
     // Answers account lookups: [memoRequiredAccountId] carries
     // config.memo_required = 1 ("MQ==" is base64 of "1"), every other account
     // is an ordinary one. Records each request; a POST is answered as a
@@ -777,9 +808,6 @@ void main() {
     test('preserves the order and amounts of multiple paths', () async {
       var mock = MockClient((request) async {
         var page = {
-          '_links': {
-            'self': {'href': 'https://horizon-testnet.stellar.org/paths'}
-          },
           '_embedded': {
             'records': [
               {
