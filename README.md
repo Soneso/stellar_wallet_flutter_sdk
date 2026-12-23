@@ -18,8 +18,8 @@ Latest stable release:
 
 ```
 dependencies:
-  stellar_wallet_flutter_sdk: ^1.1.11
-  stellar_flutter_sdk: ^3.14.0
+  stellar_wallet_flutter_sdk: ^1.1.12
+  stellar_flutter_sdk: ^3.15.0
 ```
 
 The SDK supports Android, iOS, and Web platforms.
