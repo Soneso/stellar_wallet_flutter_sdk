@@ -1,4 +1,5 @@
 ## [1.1.12] - 23.Dec.2026.
+- deprecate the wallet SDK. It will no longer be maintained after 2027-01-01, and no further releases are planned. Use `stellar_flutter_sdk`, on which it is built.
 - update to `stellar_flutter_sdk` 3.15.0; the minimum of Dart 3.8 and Flutter 3.32 is unchanged. The wallet behaves as in 1.1.11. `stellar_flutter_sdk` 3.15.0 changes its smart accounts and `SorobanServer.getContractData`; an app that uses them directly follows the SDK's [migration guide](https://github.com/Soneso/stellar_flutter_sdk/blob/3.15.0/documentation/migration/3.15.0.md).
 
 ## [1.1.11] - 11.Dec.2026.
