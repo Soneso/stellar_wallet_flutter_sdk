@@ -1,3 +1,7 @@
+## [1.1.12] - 23.Dec.2026.
+- deprecate the wallet SDK. It will no longer be maintained after 2027-01-01, and no further releases are planned. Use `stellar_flutter_sdk`, on which it is built.
+- update to `stellar_flutter_sdk` 3.15.0; the minimum of Dart 3.8 and Flutter 3.32 is unchanged. The wallet behaves as in 1.1.11. `stellar_flutter_sdk` 3.15.0 changes its smart accounts and `SorobanServer.getContractData`; an app that uses them directly follows the SDK's [migration guide](https://github.com/Soneso/stellar_flutter_sdk/blob/3.15.0/documentation/migration/3.15.0.md).
+
 ## [1.1.11] - 11.Dec.2026.
 - update to `stellar_flutter_sdk` 3.14.0; the minimum of Dart 3.8 and Flutter 3.32 is unchanged. Code that reads Horizon through the SDK objects that `AccountService.getInfo`, `AccountService.loadRecentTransactions`, `Stellar.server` and `TransactionSubmitFailedException.response` give meets the changes of 3.14.0: nullable members such as `Balance.asset`, new response and error members, and corrected decoding
 - `Stellar.submitTransaction`, for transactions and fee bump transactions, `submitWithFeeIncrease` and `submitWithFeeIncreaseAndSignerFunction` throw `TransactionSubmitFailedException` when Horizon rejects a submission with `extras` that lack `result_xdr` or `envelope_xdr`, as for an envelope it cannot decode; its `response` holds Horizon's `title` and `detail`. In 1.1.10 with `stellar_flutter_sdk` 3.13.0 they threw a `TypeError` for such a response, which `on Exception catch` does not catch

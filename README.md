@@ -6,6 +6,11 @@
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/Soneso/stellar_wallet_flutter_sdk)
 
 
+> [!WARNING]
+> **The Stellar Wallet SDK for Flutter is deprecated and will no longer be maintained after 2027-01-01.** No further releases are planned.
+>
+> Use the [Flutter Stellar SDK](https://github.com/Soneso/stellar_flutter_sdk) instead. It is the SDK that the wallet SDK is built on, and its [SEP guides](https://github.com/Soneso/stellar_flutter_sdk/blob/master/documentation/sep/README.md) cover every SEP that the wallet SDK supports. Some helpers of the wallet SDK have no counterpart there, such as watching a deposit or withdrawal for status changes and raising the fee of a transaction that timed out. If your app uses them, implement them in the app.
+
 The Stellar Wallet SDK for Flutter is a library that allows developers to build wallet applications on the Stellar Network faster. It
 utilizes [Flutter Stellar SDK](https://github.com/Soneso/stellar_flutter_sdk) to communicate with Stellar Horizon and Anchors.
 
@@ -18,8 +23,8 @@ Latest stable release:
 
 ```
 dependencies:
-  stellar_wallet_flutter_sdk: ^1.1.11
-  stellar_flutter_sdk: ^3.14.0
+  stellar_wallet_flutter_sdk: ^1.1.12
+  stellar_flutter_sdk: ^3.15.0
 ```
 
 The SDK supports Android, iOS, and Web platforms.
